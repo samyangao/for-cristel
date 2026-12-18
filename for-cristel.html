@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0406">
+<title>A tiny ask ♡</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="images/date-coffee.jpg">
+<link rel="preload" as="image" href="images/date-movie.jpg">
+<link rel="preload" as="image" href="images/date-dinner.jpg">
+<link rel="preload" as="image" href="images/date-surprise.png">
+</head>
+<body class="locked">
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="heartFill" cx="34%" cy="26%" r="82%">
+      <stop offset="0%" stop-color="#ff8593"/>
+      <stop offset="32%" stop-color="#ff2f4d"/>
+      <stop offset="68%" stop-color="#d10e2d"/>
+      <stop offset="100%" stop-color="#760017"/>
+    </radialGradient>
+    <linearGradient id="heartEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff9aa7" stop-opacity=".8"/>
+      <stop offset="100%" stop-color="#5d0012" stop-opacity=".2"/>
+    </linearGradient>
+    <symbol id="heartShape" viewBox="0 0 200 180">
+      <path d="M100 166C48 126 14 92 14 57 14 31 33 13 58 13c17 0 32 9 42 25 10-16 25-25 42-25 25 0 44 18 44 44 0 35-34 69-86 109z" fill="url(#heartFill)" stroke="url(#heartEdge)" stroke-width="2"/>
+      <ellipse cx="64" cy="47" rx="23" ry="12" fill="#fff" opacity=".3" transform="rotate(-27 64 47)"/>
+      <path d="M40 79c5 16 18 33 36 48" stroke="#ffc3cb" stroke-width="3" fill="none" opacity=".3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="intro" id="intro">
+  <div class="petals" id="introPetals" aria-hidden="true"></div>
+  <div class="intro-glow" aria-hidden="true"></div>
+  <div class="intro-inner">
+    <svg class="heart heart-intro" viewBox="0 0 200 180" aria-hidden="true"><use href="#heartShape"/></svg>
+    <button class="enter-btn" id="enterBtn">OPEN THE INVITATION</button>
+  </div>
+</div>
+
+<div id="site" inert>
+
+  <header class="hero" id="hero">
+    <div class="petals" id="heroPetals" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-trail" id="heroTrail" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+
+      <div class="hero-heart-row">
+        <span class="hero-script left">Will you</span>
+        <svg class="heart heart-hero" viewBox="0 0 200 180" aria-hidden="true"><use href="#heartShape"/></svg>
+        <span class="hero-script right">go out?</span>
+      </div>
+
+      <h1>with <em>me?</em></h1>
+
+      <div class="hero-ask" id="heroAsk">
+        <span class="dodges" id="dodges"></span>
+        <p class="hero-sub" id="hint">I made this just for you, Cristel Lee.</p>
+        <div class="hero-actions">
+          <button class="btn btn-yes" id="yes">Yes, I will <span aria-hidden="true">♡</span></button>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#planSection">scroll for the plan <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <main class="scrapbook">
+
+    <section class="section plan-section reveal" id="planSection">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">let's make it official</p>
+          <h2>The Plan</h2>
+          <p class="section-sub">pick a day, a time, and what we'll do</p>
+        </header>
+
+        <div class="paper plan-paper">
+          <span class="tape" aria-hidden="true"></span>
+
+          <div class="row">
+            <div class="col">
+              <label for="d">Which day?</label>
+              <input type="date" id="d">
+            </div>
+            <div class="col">
+              <label for="t">What time?</label>
+              <input type="time" id="t">
+            </div>
+          </div>
+
+          <p class="menu-label">the date menu</p>
+          <div class="plans" id="plans"></div>
+          <p class="plan-summary" id="planSummary">nothing picked yet — no pressure.</p>
+          <p class="err" id="err" role="alert"></p>
+
+          <div class="plan-actions">
+            <button class="btn" id="pick">Seal the plan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section bouquet-section reveal" id="bouquet">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>A Little Bouquet</h2>
+          <p class="section-sub">a few blooms, a few little notes, all for you.</p>
+        </header>
+
+        <div class="bouquet-scene">
+          <aside class="bouquet-mark" id="bouquetMark" hidden aria-label="Reminder for Cristel Lee to tap the flowers">
+            <span class="tape" aria-hidden="true"></span>
+            <p class="bouquet-mark-kicker">P.S. for Cristel Lee</p>
+            <p class="bouquet-mark-title">spam-tap the blooms! <span aria-hidden="true">♡</span></p>
+            <p class="bouquet-mark-sub">ten taps unlock one more little note.</p>
+            <span class="bouquet-mark-arrow" aria-hidden="true"></span>
+          </aside>
+
+          <div class="bouquet-stage">
+            <span class="bouquet-petal bp1" aria-hidden="true"></span>
+          <span class="bouquet-petal bp2" aria-hidden="true"></span>
+          <span class="bouquet-petal bp3" aria-hidden="true"></span>
+          <span class="bouquet-petal bp4" aria-hidden="true"></span>
+          <span class="bouquet-petal bp5" aria-hidden="true"></span>
+
+          <svg class="bouquet-svg" viewBox="0 0 640 560" role="group" aria-label="A hand-tied bouquet of red and pink flowers. Each flower opens a little note.">
+            <defs>
+              <linearGradient id="bqWrapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFF9EA"/>
+                <stop offset="1" stop-color="#E6D0B1"/>
+              </linearGradient>
+              <linearGradient id="bqWrapSide" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F8EAD5"/>
+                <stop offset="1" stop-color="#E2C9A8"/>
+              </linearGradient>
+
+              <g id="bqRoseRed">
+                <ellipse cx="0" cy="-19" rx="18" ry="21" fill="#D92B45"/>
+                <ellipse cx="18" cy="-6" rx="18" ry="21" fill="#E94A60" transform="rotate(72)"/>
+                <ellipse cx="11" cy="16" rx="18" ry="21" fill="#B91530" transform="rotate(144)"/>
+                <ellipse cx="-11" cy="16" rx="18" ry="21" fill="#E94A60" transform="rotate(216)"/>
+                <ellipse cx="-18" cy="-6" rx="18" ry="21" fill="#D92B45" transform="rotate(288)"/>
+                <circle r="13" fill="#A50E27"/>
+                <path d="M-7 2c0-7 14-7 14 0s-14 7-14 0" fill="none" stroke="#F7A6AE" stroke-width="2.2" opacity=".8"/>
+                <ellipse cx="-7" cy="-8" rx="5" ry="3" fill="#F7A6AE" opacity=".35" transform="rotate(-25 -7 -8)"/>
+              </g>
+
+              <g id="bqRosePink">
+                <ellipse cx="0" cy="-19" rx="18" ry="21" fill="#F28C9A"/>
+                <ellipse cx="18" cy="-6" rx="18" ry="21" fill="#F7A6AE" transform="rotate(72)"/>
+                <ellipse cx="11" cy="16" rx="18" ry="21" fill="#E86A7C" transform="rotate(144)"/>
+                <ellipse cx="-11" cy="16" rx="18" ry="21" fill="#F7A6AE" transform="rotate(216)"/>
+                <ellipse cx="-18" cy="-6" rx="18" ry="21" fill="#F28C9A" transform="rotate(288)"/>
+                <circle r="13" fill="#D94A5F"/>
+                <path d="M-7 2c0-7 14-7 14 0s-14 7-14 0" fill="none" stroke="#FFD8DC" stroke-width="2.2" opacity=".85"/>
+                <ellipse cx="-7" cy="-8" rx="5" ry="3" fill="#FFE9EB" opacity=".45" transform="rotate(-25 -7 -8)"/>
+              </g>
+
+              <g id="bqBabies">
+                <circle cx="0" cy="0" r="2.4" fill="#FFFDF8"/>
+                <circle cx="7" cy="-5" r="2" fill="#FFFDF8"/>
+                <circle cx="-7" cy="-4" r="2.1" fill="#FFFDF8"/>
+                <circle cx="3" cy="7" r="2" fill="#FFFDF8"/>
+                <circle cx="-5" cy="6" r="1.8" fill="#FFFDF8"/>
+                <circle cx="11" cy="3" r="1.6" fill="#FFFDF8"/>
+              </g>
+            </defs>
+
+            <ellipse cx="320" cy="522" rx="158" ry="17" fill="#6B1828" opacity=".13"/>
+
+            <g fill="none" stroke="#4E7A4A" stroke-width="5" stroke-linecap="round">
+              <path d="M320 466 C304 380 260 306 218 218"/>
+              <path d="M320 466 C312 360 300 258 300 152"/>
+              <path d="M320 466 C330 358 360 282 392 198"/>
+              <path d="M320 466 C310 392 282 330 266 270"/>
+              <path d="M320 466 C332 392 348 332 360 278"/>
+              <path d="M320 466 C300 408 250 356 224 302"/>
+            </g>
+
+            <g fill="#6E9C63" stroke="#4E7A4A" stroke-width="1.2">
+              <path d="M288 394 C258 376 240 386 238 408 C264 420 284 412 288 394"/>
+              <path d="M344 388 C374 370 392 380 394 402 C368 414 348 406 344 388"/>
+              <path d="M276 336 C250 316 232 324 228 346 C252 360 272 352 276 336"/>
+              <path d="M360 326 C386 306 404 314 408 336 C384 350 364 342 360 326"/>
+              <path d="M300 296 C282 276 264 278 258 298 C278 312 294 308 300 296"/>
+              <path d="M346 286 C364 266 382 268 388 288 C368 302 352 298 346 286"/>
+              <path d="M246 384 C224 392 216 408 228 420 C246 414 252 398 246 384"/>
+            </g>
+
+            <g fill="none" stroke="#5D8657" stroke-width="1.4" stroke-linecap="round" opacity=".9">
+              <path d="M304 330 C262 292 214 274 180 250"/>
+              <path d="M336 330 C378 292 424 274 458 250"/>
+              <path d="M300 320 C276 270 252 216 242 178"/>
+              <path d="M340 320 C366 270 388 214 398 176"/>
+              <path d="M318 336 C316 302 314 282 306 254"/>
+            </g>
+            <g opacity=".95">
+              <use href="#bqBabies" transform="translate(180 250) scale(1.1)"/>
+              <use href="#bqBabies" transform="translate(458 250) scale(1.05)"/>
+              <use href="#bqBabies" transform="translate(242 178) scale(.9)"/>
+              <use href="#bqBabies" transform="translate(398 176) scale(.95)"/>
+              <use href="#bqBabies" transform="translate(306 254) scale(.8)"/>
+              <use href="#bqBabies" transform="translate(206 286) scale(.75)"/>
+              <use href="#bqBabies" transform="translate(434 288) scale(.8)"/>
+            </g>
+
+            <path d="M232 320 C270 310 370 310 408 320 L370 502 C350 514 290 514 270 502 Z" fill="url(#bqWrapGrad)" stroke="#D9C2A2" stroke-width="1.5"/>
+            <path d="M232 320 C258 340 288 370 300 392 L272 502 C254 494 246 472 240 444 Z" fill="url(#bqWrapSide)" opacity=".92"/>
+            <path d="M408 320 C382 340 352 370 340 392 L368 502 C386 494 394 472 400 444 Z" fill="#E6D0B1" opacity=".92"/>
+            <path d="M300 392 L340 392 L368 502 C350 514 290 514 272 502 Z" fill="#FFF9EC"/>
+            <path d="M238 334 C268 350 292 372 304 392" fill="none" stroke="#D9C2A2" stroke-width="1" opacity=".7"/>
+            <path d="M402 334 C372 350 348 372 336 392" fill="none" stroke="#D9C2A2" stroke-width="1" opacity=".7"/>
+
+            <g class="bloom" data-note="for your laugh" tabindex="0" role="button" aria-label="Open a note: for your laugh">
+              <g class="bloom-sway"><use href="#bqRoseRed" transform="translate(300 152) scale(1.18)"/></g>
+            </g>
+            <g class="bloom" data-note="for your kindness" tabindex="0" role="button" aria-label="Open a note: for your kindness">
+              <g class="bloom-sway"><use href="#bqRosePink" transform="translate(214 222) scale(.98)"/></g>
+            </g>
+            <g class="bloom" data-note="for your patience" tabindex="0" role="button" aria-label="Open a note: for your patience">
+              <g class="bloom-sway"><use href="#bqRoseRed" transform="translate(394 202) scale(1.04)"/></g>
+            </g>
+            <g class="bloom" data-note="for your dreams" tabindex="0" role="button" aria-label="Open a note: for your dreams">
+              <g class="bloom-sway"><use href="#bqRosePink" transform="translate(266 272) scale(.82)"/></g>
+            </g>
+            <g class="bloom" data-note="for you, always" tabindex="0" role="button" aria-label="Open a note: for you, always">
+              <g class="bloom-sway"><use href="#bqRoseRed" transform="translate(360 278) scale(.88)"/></g>
+            </g>
+            <g class="bloom" data-note="for your soft heart" tabindex="0" role="button" aria-label="Open a note: for your soft heart">
+              <g class="bloom-sway"><use href="#bqRosePink" transform="translate(224 300) scale(.62)"/></g>
+            </g>
+            <g class="bloom" data-note="for every ordinary day" tabindex="0" role="button" aria-label="Open a note: for every ordinary day">
+              <g class="bloom-sway"><use href="#bqRoseRed" transform="translate(406 292) scale(.58)"/></g>
+            </g>
+
+            <g opacity=".9">
+              <path d="M160 320 C172 308 190 312 192 328 C180 340 164 336 160 320" fill="#F3B6B4"/>
+              <path d="M462 320 C452 306 434 310 432 326 C444 338 458 334 462 320" fill="#F1A99A"/>
+              <path d="M152 360 C164 350 180 356 180 370 C168 380 154 374 152 360" fill="#F7C3BC"/>
+            </g>
+
+            <path d="M266 438 C300 448 340 448 374 438 L370 466 C336 476 304 476 270 466 Z" fill="#C21835"/>
+            <path d="M272 444 C302 452 338 452 368 444" fill="none" stroke="#E8455B" stroke-width="2" opacity=".9"/>
+            <path d="M320 468 C294 444 264 454 278 478 C288 492 308 486 320 472 Z" fill="#D92B45"/>
+            <path d="M320 468 C346 444 376 454 362 478 C352 492 332 486 320 472 Z" fill="#E8455B"/>
+            <circle cx="320" cy="470" r="8" fill="#A50E27"/>
+            <path d="M315 476 C310 500 302 510 292 522" fill="none" stroke="#C21835" stroke-width="5" stroke-linecap="round"/>
+            <path d="M326 476 C332 500 340 510 350 522" fill="none" stroke="#D92B45" stroke-width="5" stroke-linecap="round"/>
+
+            <path d="M370 456 C398 466 416 480 428 494" fill="none" stroke="#B08D5A" stroke-width="1.5"/>
+            <g transform="translate(452 505) rotate(-8)">
+              <rect x="-44" y="-20" width="88" height="40" rx="3" fill="#FFF9EC" stroke="#D9C2A2" stroke-width="1.2"/>
+              <circle cx="-34" cy="0" r="3" fill="#F2A6A4"/>
+              <text x="2" y="6" text-anchor="middle" font-family="Caveat, cursive" font-size="20" fill="#6B1828">for Cristel</text>
+            </g>
+          </svg>
+          </div>
+        </div>
+
+        <div class="bouquet-note" id="bouquetNoteCard" aria-live="polite">
+          <span class="tape" aria-hidden="true"></span>
+          <small>a note from the bouquet</small>
+          <p><span id="bouquetNoteText">tap a bloom to open one</span><span class="bouquet-heart" aria-hidden="true">♡</span></p>
+        </div>
+        <p class="bouquet-hint" id="bouquetHint">tap any bloom for another little note</p>
+      </div>
+    </section>
+
+    <section class="section final-section reveal" id="confirmedSection" hidden>
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">it's official</p>
+          <h2>Yay, it's a date.</h2>
+          <p class="section-sub">one short note, sealed with a heart.</p>
+        </header>
+
+        <div class="envelope-wrap" id="finalEnvelopeWrap">
+          <button class="envelope" id="finalEnvelopeBtn" type="button" aria-expanded="false" aria-controls="shortNoteReveal" aria-label="Open the short note">
+            <span class="env-back" aria-hidden="true"></span>
+            <span class="env-note" aria-hidden="true">for Cristel</span>
+            <span class="env-front" aria-hidden="true"></span>
+            <span class="env-flap" aria-hidden="true"></span>
+            <span class="env-seal" aria-hidden="true">♥</span>
+          </button>
+          <p class="env-hint">tap the envelope when you're ready</p>
+        </div>
+
+        <div class="short-note-reveal" id="shortNoteReveal" hidden tabindex="-1">
+          <div class="short-note-paper">
+            <span class="tape" aria-hidden="true"></span>
+            <p class="short-note-kicker">a short note for you</p>
+            <p class="short-note-when" id="when">See? That wasn't so hard.</p>
+            <p class="short-note-text">I just want you to know that I'm genuinely happy it's you. 
+              There's no need to rush anything or feel like you have to be anything other than yourself around me. 
+              I want you to feel comfortable, appreciated, and free to be you.
+              I'll never expect you to have everything figured out. 
+              I just want to enjoy the little moments with you, make beautiful memories, 
+              and remind you that you're someone worth making time and effort for.
+              
+              So, no pressure, no expectations. Just you and me, one little date at a time.
+              
+              See you, pretty. ♡</p>
+            <p class="signature" hidden>with love, <span id="fromSignature">Sam</span> <span aria-hidden="true">♡</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="photos-section" id="photosSection" aria-labelledby="photosTitle">
+      <div class="wrap">
+        <header class="photos-head">
+          <p class="photos-kicker">5 · six photos of you</p>
+          <h2 class="photos-title" id="photosTitle">Your cuteness and prettiness</h2>
+        </header>
+
+        <div class="photos-grid" id="photosGrid">
+          <button class="polaroid has-photo" type="button" data-caption="cutest smile" aria-label="Enlarge photo for cutest smile">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 1</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-cutest-smile.jpg" alt="Photo for cutest smile">
+            </span>
+            <span class="polaroid-caption">cutest smile</span>
+          </button>
+          <button class="polaroid has-photo" type="button" data-caption="prettiest you" aria-label="Enlarge photo for prettiest you">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 2</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-prettiest-you.jpg" alt="Photo for prettiest you">
+            </span>
+            <span class="polaroid-caption">prettiest you</span>
+          </button>
+          <button class="polaroid has-photo" type="button" data-caption="that little laugh" aria-label="Enlarge photo for that little laugh">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 3</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-that-little-laugh.jpg" alt="Photo for that little laugh">
+            </span>
+            <span class="polaroid-caption">that little laugh</span>
+          </button>
+          <button class="polaroid has-photo" type="button" data-caption="effortless" aria-label="Enlarge photo for effortless">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 4</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-effortless.jpg" alt="Photo for effortless">
+            </span>
+            <span class="polaroid-caption">effortless</span>
+          </button>
+          <button class="polaroid has-photo" type="button" data-caption="my favourite look" aria-label="Enlarge photo for my favourite look">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 5</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-my-favourite-look.jpg" alt="Photo for my favourite look">
+            </span>
+            <span class="polaroid-caption">my favourite look</span>
+          </button>
+          <button class="polaroid has-photo" type="button" data-caption="just you ♡" aria-label="Enlarge photo for just you ♡">
+            <span class="polaroid-photo">
+              <span class="polaroid-placeholder"><span>photo 6</span><span>tap to add</span></span>
+              <img class="polaroid-img" src="images/photo-just-you.jpg" alt="Photo for just you ♡">
+            </span>
+            <span class="polaroid-caption">just you ♡</span>
+          </button>
+        </div>
+        <input type="file" id="photoPicker" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <footer class="footer">made with love, just for you <span aria-hidden="true">♡</span></footer>
+  </main>
+
+  <div class="ghost-dock" id="ghostDock">
+    <button class="ghost" id="sound" type="button" aria-pressed="true">Sound on</button>
+    <button class="ghost" id="music" type="button" aria-pressed="false">Play music</button>
+  </div>
+</div>
+
+<!-- Tulip bouquet animation by diamondart.dev (source: halilcolak.vercel.app/kaynak-kodlar/lale-buketi) -->
+<div class="tulip-overlay" id="tulipOverlay" hidden role="dialog" aria-modal="true" aria-label="A tulip bouquet made of code" tabindex="-1">
+  <div class="tulip-stage">
+    <video class="tulip-video" id="tulipVideo" src="videos/tulip-bouquet.mp4" poster="videos/tulip-poster.jpg" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+  </div>
+  <div class="tulip-caption">
+    <button class="tulip-continue" id="tulipContinue" type="button">open your note <span aria-hidden="true">↓</span></button>
+  </div>
+  <button class="tulip-fullscreen" id="tulipFullscreen" type="button" aria-pressed="false">Fullscreen</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
