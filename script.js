@@ -2,7 +2,7 @@ const CONFIG = {
   name: "Cristel Lee",
   from: "Sam",
   formspreeId: "",
-  music: ""
+  music: "audio/ilysb-stripped.mp3"
 };
 
 const PLANS = [
@@ -154,6 +154,7 @@ function enterSite(){
   if (entered) return;
   entered = true;
   primeAudio();
+  startMusic();
   $("site").removeAttribute("inert");
   document.body.classList.remove("locked");
   $("intro").classList.add("gone");
@@ -935,17 +936,59 @@ if (soundBtn){
 }
 
 /* ---------- Music ---------- */
+const MUSIC_VOLUME = 0.4;
 let audio = null;
-$("music").addEventListener("click",()=>{
+
+function ensureMusic(){
+  if (!CONFIG.music) return null;
   if (!audio){
     audio = new Audio(CONFIG.music);
     audio.loop = true;
-    audio.volume = .5;
+    audio.preload = "auto";
+    audio.volume = MUSIC_VOLUME;
+    audio.addEventListener("play", ()=>setMusicButton(true));
+    audio.addEventListener("pause", ()=>setMusicButton(false));
   }
-  const on = $("music").getAttribute("aria-pressed") === "true";
-  if (on){ audio.pause(); } else { audio.play().catch(()=>{}); }
-  $("music").setAttribute("aria-pressed",String(!on));
-  $("music").textContent = on ? "Play music" : "Pause music";
+  return audio;
+}
+
+function setMusicButton(on){
+  const btn = $("music");
+  if (!btn) return;
+  btn.setAttribute("aria-pressed", String(on));
+  btn.textContent = on ? "Pause music" : "Play music";
+}
+
+function startMusic(){
+  const track = ensureMusic();
+  if (!track) return;
+  setMusicButton(true);
+  try {
+    const playing = track.play();
+    if (playing && typeof playing.catch === "function"){
+      playing.catch(()=>{ if (track.paused) setMusicButton(false); });
+    }
+  } catch(e){
+    setMusicButton(false);
+  }
+}
+
+$("music").addEventListener("click",()=>{
+  const track = ensureMusic();
+  if (!track) return;
+  if (!track.paused){
+    track.pause();
+    return;
+  }
+  setMusicButton(true);
+  try {
+    const playing = track.play();
+    if (playing && typeof playing.catch === "function"){
+      playing.catch(()=>{ if (track.paused) setMusicButton(false); });
+    }
+  } catch(e){
+    setMusicButton(false);
+  }
 });
 if (CONFIG.music) $("music").style.display = "block";
 
